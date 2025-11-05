@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Users</title>
+    <link rel="stylesheet" href="../static/css/style.css" />
+    <link rel='stylesheet' href="https://fonts.googleapis.com/css?family=Inter" />
+  </head>
+  <body>
+    <div class="strip">
+      <h3>Master Pi</h3>
+      <a href="{{ url_for('master.logout') }}">
+        <button>Logout</button>
+      </a>
+    </div>
+    <div class="container-row">
+      <div class="sidebar">
+        <form class="sidebar" method="post">
+          <button name="sidebar_button" value="dashboard">Dashboard</button>
+          <a class="selected">Users</a>
+          <button name="sidebar_button" value="rooms">Rooms</button>
+          <button name="sidebar_button" value="logs">Logs</button>
+          <button name="sidebar_button" value="waitlists">Waitlists</button>
+        </form>
+      </div>
+      <div class="container-col">
+        {% if error %}
+          <p class="error">{{ error }}</p>
+        {% elif not users %}
+            <div class="container-row">
+              <div class="users-add">
+                <h3>User List</h3>
+                <a href="{{ url_for('master.add_user') }}">
+                  <button>Add User</button>
+                </a>
+              </div>
+            </div>
+            <p>None to display</p>
+        {% else %}
+            <div class="container-row">
+              <div class="users-add">
+                <h3>User List</h3>
+                <a href="{{ url_for('master.add_user') }}">
+                  <button>Add User</button>
+                </a>
+              </div>
+            </div>
+            <table>
+              <tr>
+                <th>User ID</th><th>Type</th><th>Full Name</th><th>Email</th><th></th>
+              </tr>
+              {% for user in users %}
+              <tr>
+                <td>{{ user.get_user_id() }}</td>
+                <td>{{ user.get_user_type() }}</td>
+                <td>{{ user.get_full_name() }}</td>
+                <td>{{ user.get_email_address() }}</td>
+                <td>
+                  <a href="{{ url_for('master.edit_user', user_id=user.get_user_id()) }}">
+                    <button>Edit</button>
+                  </a>
+                </td>
+              </tr>
+              {% endfor %}
+            </table>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>

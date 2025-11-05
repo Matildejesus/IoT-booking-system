@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1100"
+   height="700"
+   viewBox="0 0 1100 700"
+   version="1.1"
+   id="svg30"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <defs
+     id="defs30" />
+  <title
+     id="title1">Building 50 Level 01 - Room Map</title>
+  <desc
+     id="desc1">10 rooms with hall, walls, entrances, and toilets.</desc>
+  <!-- Background -->
+  <!-- Hallway with walls and entrance -->
+  <g
+     id="hallway">
+    <!-- Outer hall box with entrance opening on bottom -->
+    <path
+       d="M150,300 h800 v100 h-380 v50 h-40 v-50 h-380 z"
+       fill="#efefef"
+       stroke="#444"
+       stroke-width="3"
+       id="path1" />
+  </g>
+  <!-- Top row rooms -->
+  <g
+     id="top-rooms"
+     stroke="#333"
+     stroke-width="4"
+     fill="none"
+     style="fill:#eeeeee;fill-opacity:1">
+    <rect
+       id="50.01.01"
+       x="150"
+       y="100"
+       width="160"
+       height="200"
+       fill="#d9d9d9"
+       style="fill:#eeeeee;fill-opacity:1" />
+    <rect
+       id="50.01.02"
+       x="310"
+       y="100"
+       width="160"
+       height="200"
+       fill="#d9d9d9"
+       style="fill:#eeeeee;fill-opacity:1" />
+    <rect
+       id="50.01.03"
+       x="470"
+       y="100"
+       width="160"
+       height="200"
+       fill="#d9d9d9"
+       style="fill:#eeeeee;fill-opacity:1" />
+    <rect
+       id="50.01.04"
+       x="630"
+       y="100"
+       width="160"
+       height="200"
+       fill="#d9d9d9"
+       style="fill:#eeeeee;fill-opacity:1" />
+    <rect
+       id="50.01.05"
+       x="790"
+       y="100"
+       width="160"
+       height="200"
+       fill="#d9d9d9"
+       style="fill:#eeeeee;fill-opacity:1" />
+  </g>
+  <!-- Bottom row rooms -->
+  <g
+     id="bottom-rooms"
+     stroke="#333"
+     stroke-width="4"
+     fill="none"
+     style="fill:#eeeeee;fill-opacity:1">
+    <rect
+       id="50.01.06"
+       x="150"
+       y="400"
+       width="160"
+       height="200"
+       fill="#d9d9d9"
+       style="fill:#eeeeee;fill-opacity:1" />
+    <rect
+       id="50.01.07"
+       x="310"
+       y="400"
+       width="160"
+       height="200"
+       fill="#d9d9d9"
+       style="fill:#eeeeee;fill-opacity:1" />
+    <rect
+       id="50.01.08"
+       x="470"
+       y="400"
+       width="160"
+       height="200"
+       fill="#d9d9d9"
+       style="fill:#eeeeee;fill-opacity:1" />
+    <rect
+       id="50.01.09"
+       x="630"
+       y="400"
+       width="160"
+       height="200"
+       fill="#d9d9d9"
+       style="fill:#eeeeee;fill-opacity:1" />
+    <rect
+       id="50.01.10"
+       x="790"
+       y="400"
+       width="160"
+       height="200"
+       fill="#d9d9d9"
+       style="fill:#eeeeee;fill-opacity:1" />
+  </g>
+  <!-- Door openings facing hall -->
+  <g
+     id="door-openings"
+     stroke="#333"
+     stroke-width="2">
+    <!-- Top row (openings at y=300) -->
+    <rect
+       x="230"
+       y="300"
+       width="40"
+       height="4"
+       fill="#fafafa"
+       stroke="none"
+       id="rect2" />
+    <rect
+       x="390"
+       y="300"
+       width="40"
+       height="4"
+       fill="#fafafa"
+       stroke="none"
+       id="rect3" />
+    <rect
+       x="550"
+       y="300"
+       width="40"
+       height="4"
+       fill="#fafafa"
+       stroke="none"
+       id="rect4" />
+    <rect
+       x="710"
+       y="300"
+       width="40"
+       height="4"
+       fill="#fafafa"
+       stroke="none"
+       id="rect5" />
+    <rect
+       x="870"
+       y="300"
+       width="40"
+       height="4"
+       fill="#fafafa"
+       stroke="none"
+       id="rect6" />
+    <!-- Bottom row (openings at y=400) -->
+    <rect
+       x="230"
+       y="396"
+       width="40"
+       height="4"
+       fill="#fafafa"
+       stroke="none"
+       id="rect7" />
+    <rect
+       x="390"
+       y="396"
+       width="40"
+       height="4"
+       fill="#fafafa"
+       stroke="none"
+       id="rect8" />
+    <rect
+       x="550"
+       y="396"
+       width="40"
+       height="4"
+       fill="#fafafa"
+       stroke="none"
+       id="rect9" />
+    <rect
+       x="710"
+       y="396"
+       width="40"
+       height="4"
+       fill="#fafafa"
+       stroke="none"
+       id="rect10" />
+    <rect
+       x="870"
+       y="396"
+       width="40"
+       height="4"
+       fill="#fafafa"
+       stroke="none"
+       id="rect11" />
+  </g>
+  <!-- Toilets beside rooms on right -->
+  <!-- Labels for rooms -->
+  <g
+     id="labels"
+     font-family="Inter, Arial, sans-serif"
+     font-size="14"
+     fill="#111">
+    <text
+       x="230"
+       y="203.87665"
+       text-anchor="middle"
+       id="text15">50.01.01</text>
+    <text
+       x="390"
+       y="203.87665"
+       text-anchor="middle"
+       id="text16">50.01.02</text>
+    <text
+       x="550"
+       y="203.87665"
+       text-anchor="middle"
+       id="text17">50.01.03</text>
+    <text
+       x="710"
+       y="203.87665"
+       text-anchor="middle"
+       id="text18">50.01.04</text>
+    <text
+       x="870"
+       y="203.87665"
+       text-anchor="middle"
+       id="text19">50.01.05</text>
+    <text
+       x="230.96916"
+       y="506.43173"
+       text-anchor="middle"
+       id="text20"
+       style="fill:#111111;fill-opacity:1">50.01.06</text>
+    <text
+       x="390.96918"
+       y="506.43173"
+       text-anchor="middle"
+       id="text21">50.01.07</text>
+    <text
+       x="550.96918"
+       y="506.43173"
+       text-anchor="middle"
+       id="text22">50.01.08</text>
+    <text
+       x="710.96918"
+       y="506.43173"
+       text-anchor="middle"
+       id="text23">50.01.09</text>
+    <text
+       x="870.96918"
+       y="506.43173"
+       text-anchor="middle"
+       id="text24">50.01.10</text>
+  </g>
+  <!-- You Are Here (purple) -->
+  <g
+     id="you_are_here"
+     transform="translate(120,350)">
+    <text
+       x="13"
+       y="-8"
+       font-size="14"
+       text-anchor="middle"
+       fill="#8000FF"
+       font-family="Inter, Arial, sans-serif"
+       id="text1"
+       style="fill:#111111;fill-opacity:1">
+    You Are Here
+  </text>
+    <polygon
+       points="0,0 26,0 13,24"
+       fill="#8000FF"
+       id="polygon1" />
+  </g>
+  <!-- Legend box -->
+  <g
+     id="legend"
+     transform="translate(320.02461,592.25093)"
+     font-family="Inter, Arial, sans-serif">
+    <rect
+       x="34.8032"
+       y="40"
+       width="20"
+       height="14"
+       fill="#00ff08"
+       id="rect26"
+       style="fill:#4caf50;fill-opacity:1" />
+    <text
+       x="64.8032"
+       y="52"
+       id="text27">Available</text>
+    <rect
+       x="139.80319"
+       y="40"
+       width="20"
+       height="14"
+       fill="#0daaff"
+       id="rect27"
+       style="fill:#4ba8ff;fill-opacity:1" />
+    <text
+       x="169.80319"
+       y="52"
+       id="text28">In Use</text>
+    <rect
+       x="225"
+       y="40"
+       width="20"
+       height="14"
+       fill="#ffff00"
+       id="rect28"
+       style="fill:#f4a836;fill-opacity:1" />
+    <text
+       x="255"
+       y="52"
+       id="text29">Maintenance</text>
+    <rect
+       x="354.69162"
+       y="40"
+       width="20"
+       height="14"
+       fill="#fe0000"
+       id="rect29"
+       style="fill:#f44336;fill-opacity:1" />
+    <text
+       x="384.69162"
+       y="52"
+       id="text30">Fault</text>
+  </g>
+  <metadata
+     id="metadata31">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:title>Building 50 Level 01 - Room Map</dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+</svg>

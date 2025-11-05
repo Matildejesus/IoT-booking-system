@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Home</title>
+    <link rel="stylesheet" href="../static/css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Inter"
+    />
+    <meta http-equiv="refresh" content="10">
+  </head>
+  <body>
+    <div class="strip">
+        <div class="strip-left">
+            <h2>Room Pi</h2>
+            {% if error_message is none %}
+                <form method="get" action="/" class="room-select-form">
+                    <select name="room_number" onchange="this.form.submit()">
+                        {% for room in rooms %}
+                            <option value="{{ room.get_room_number() }}" {% if room.get_room_number() == selected_room_number %}selected{% endif %}>
+                                Room {{ room.get_room_number() }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </form>
+            {% endif %}
+        </div>
+      <h1 id="melbourne-time"></h1>
+    </div>
+    {% if error_message %}
+        <div class="error-box">{{error_message}}</div>
+    {% else %}
+        <div class="container-row">
+            <div class="container-col">
+                <h3>Environment Data</h3>
+                <div class="sub-container">
+                    <p>Temperature: {{enviro_data.temperature}} °C</p>
+                    <p>Humidity: {{enviro_data.humidity}} %</p>
+                    <p>Pressure: {{enviro_data.pressure}} hPa</p>
+                </div>
+            </div>
+            <div class="container-col">
+                <h3>Current Booking</h3>
+                <div class="sub-container">
+                    {% if current_booking is none %}
+                        <p>N/A</p>
+                    {% elif current_booking == 'Error' %}
+                        <p>Error loading</p>
+                    {% else %}
+                        <p> {{current_booking.name}} {{current_booking.start_time.strftime('%H:%M')}} - {{current_booking.end_time.strftime('%H:%M')}} </p>
+                    {% endif %}
+                </div>
+                <h3>Upcoming Booking</h3>
+                <div class="sub-container">
+                    {% if next_booking is none %}
+                        <p>N/A</p>
+                    {% elif next_booking == 'Error' %}
+                        <p>Error loading</p>
+                    {% else %}
+                        <p> {{next_booking.name}} {{next_booking.start_time.strftime('%H:%M')}} - {{next_booking.end_time.strftime('%H:%M')}} </p>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="container-col">
+                <div class="status-box {{ status_class }}">{{status}}</div>
+                <p id="update-time" style="text-align: right; margin-top: 40px"></p>
+            </div>
+            </div>
+        <div class="container-row">
+            <table>
+                <caption><h3>Bookings</h3></caption>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>User Id</th>
+                        <th>Start</th>
+                        <th>End</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if bookings|length == 0 %}
+                        <tr>
+                            <td colspan="4">No further bookings scheduled today.</td>
+                        </tr>
+                    {% elif bookings == 'Error' %}
+                        <tr>
+                            <td colspan="4">Error while fetching bookings.</td>
+                        </tr>
+                    {% else %}
+                        {% for b in bookings %}
+                            <tr>
+                                <td> {{b.name}} </td>
+                                <td> {{b.user_id}} </td>
+                                <td> {{b.start_time.strftime('%H:%M')}} </td>
+                                <td> {{b.end_time.strftime('%H:%M')}} </td>
+                            </tr>
+                        {% endfor %}
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+        <img src="{{ url_for('room.room_map', selected_room_number=selected_room_number) }}" alt="Room Map" width="100%" />
+    {% endif %}
+    <script>
+        function updateTime() {
+            const now = new Date();
+
+            const melbourneTime = now.toLocaleTimeString('en-AU', {
+                timeZone: 'Australia/Melbourne',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            });
+
+            document.getElementById('melbourne-time').textContent = melbourneTime;
+        }
+
+        // Update every second
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        function lastUpdate() {
+            const updateElement = document.getElementById("update-time");
+            if (!updateElement) return; 
+
+            const lastUpdatedTime = new Date("{{ last_updated }}");
+            if (isNaN(lastUpdatedTime)) {
+                updateElement.textContent = "";
+                return;
+            }
+
+            const now = new Date();
+            const secondsAgo = Math.floor((now - lastUpdatedTime) / 1000);
+
+            let message = `Updated ${secondsAgo} second${secondsAgo !== 1 ? 's' : ''} ago`;
+            updateElement.textContent = message;
+        }
+
+        // Update every second
+        lastUpdate();
+        setInterval(lastUpdate, 1000);
+    </script>
+  </body>
+</html>

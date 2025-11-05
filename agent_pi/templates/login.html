@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Login</title>
+        <link rel="stylesheet" href="../static/css/style.css" />
+        <link rel='stylesheet' href="https://fonts.googleapis.com/css?family=Inter" />
+        {% if error == "OFFLINE" %}
+            <meta http-equiv="refresh" content="5">
+        {% endif %}
+
+    </head>
+    <body>
+        {% if error == "OFFLINE" %}
+            <div class="login-card login-error">
+                <h2>⚠️ Master Pi Not Connected</h2>
+            </div>
+        {% else %}
+            <div class="login-card">
+                <h2>Log In</h2>
+                <form method="post">
+                    <input type="text" name="email" placeholder="Enter your email" required>
+                    <input type="password" name="password" placeholder="Enter your password" required>
+                    {% if error %}
+                    <p class="error">{{ error }}</p>
+                    {% endif %}
+                    <div class="form-spacer"></div>
+                    <button type="submit">Log In</button>
+                </form>
+                <a href="{{ url_for('agent.register') }}">Create Account Instead</div>
+            </div>
+        {% endif %}
+    </body>
+</html>

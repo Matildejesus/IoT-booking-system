@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Search Rooms</title>
+    <link rel="stylesheet" href="../static/css/style.css" />
+    <link rel='stylesheet' href="https://fonts.googleapis.com/css?family=Inter" />
+  </head>
+  <body style="text-align:center; justify-content:flex-start">
+    <div class="strip">
+      <h3>Booking</h3>
+      <a href="{{ url_for('agent.home') }}">
+        <button style="width: 120px">Back</button>
+      </a>
+    </div>
+
+    <form id="search-rooms" class="container-row search-inputs" method="post">
+      <div class="input-with-label">
+        <label for="date">Date</label>
+        <input type="date" name="date" min="{{ today }}" value="{{ booking_date }}" required>
+      </div>
+      <div class="input-with-label">
+        <label for="time_start">Start time</label>
+        <!--<input type="time" name="time_start" min="08:00" max="20:00" value="{{ time_start }}" step="900" required>  -->
+        <input type="time" name="time_start" value="{{ time_start }}" required>
+      </div>
+      <div class="input-with-label">
+        <label for="time_finish">Finish time</label>
+        <!-- <input type="time" name="time_finish" min="08:00" max="20:00" value="{{ time_finish }}" step="900" required> -->
+        <input type="time" name="time_finish"  value="{{ time_finish }}"  required>
+      </div>
+      <button type="submit" style="width: 150px; margin-top: 15px">Search</button>
+    </form>
+    <div>Bookings from 8am - 8pm, in 15 min increment.</div>
+    <p class="error">{{ error }}</p>
+    <div style="flex:0 0 auto; display: flex; justify-content: center;">
+      {% if room_list %}
+      <table class="search-rooms-results">
+        <tr>
+          <th>Room Id</th><th></th>
+        </tr>
+        {% for room in room_list%}
+        <tr>
+          <td>{{ room.room_number }}</td>
+          <td>
+            <button style="width:70px" formaction="{{ url_for('agent.make_booking') }}" type="submit" form="search-rooms" name="room_number" value="{{ room.room_number }}">Book</button>
+          </td>
+        </tr>
+        {% endfor %}
+      </table>  
+      {% elif display_waitlist %}
+      <div class="waitlist" style="flex:0 0 auto">
+        <form method="post" action="{{ url_for('agent.join_waitlist') }}">
+          <h3>Waitlist</h3>
+          <p>No rooms are available. Join the waitlist?</p>
+
+          <input type="hidden" name="date" value="{{ booking_date }}">
+          <input type="hidden" name="time_start" value="{{ time_start }}">
+          <input type="hidden" name="time_finish" value="{{ time_finish }}">
+
+          <menu style="display:flex; gap:8px; justify-content:flex-end; margin-top:16px;">
+            <button value="cancel" action="{{ url_for('agent.search_room')}}">Close</button>
+            <button type="submit">Join waitlist</button>
+          </menu>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>

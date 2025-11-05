@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Add User</title>
+    <link rel="stylesheet" href="../static/css/style.css" />
+    <link rel='stylesheet' href="https://fonts.googleapis.com/css?family=Inter" />
+  </head>
+  <body>
+    <div class="strip">
+      <h3>Master Pi</h3>
+      <a href="{{ url_for('master.logout') }}">
+        <button>Logout</button>
+      </a>
+    </div>
+    <div class="container-row">
+      <div class="sidebar">
+        <form class="sidebar" method="post">
+          <button name="sidebar_button" value="dashboard">Dashboard</button>
+          <button name="sidebar_button" value="users">Users</button>
+          <button name="sidebar_button" value="rooms">Rooms</button>
+          <button name="sidebar_button" value="logs">Logs</button>
+          <button name="sidebar_button" value="waitlists">Waitlists</button>
+        </form>
+      </div>
+      <div class="container-col">
+        <h2>User Details</h2>
+        <form method="post">
+          <div class="select-group-user">
+            <label for="type">User Type</label>
+            <select name="type" id="type">
+                <option value="User" {% if type == 'User' %}selected{% endif %}>User</option>
+                <option value="Admin" {% if type == 'Admin' %}selected{% endif %}>Admin</option>
+                <option value="Security" {% if type == 'Security' %}selected{% endif %}>Security</option>
+            </select>
+          </div>
+          <input type="text" name="id" placeholder="Enter user ID" value="{{ id or '' }}" required>
+          <input type="text" name="name" placeholder="Enter user full name" value="{{ name or '' }}" required>
+          <input type="text" name="email" placeholder="Enter user email" value="{{ email or '' }}" required>
+          <input type="password" name="password" placeholder="Enter user password" required>
+          {% if error %}
+            <p class="error">{{ error }}</p>
+          {% endif %}
+          <button type="submit">Add User</button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

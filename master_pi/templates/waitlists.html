@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Waitlists</title>
+    <link rel="stylesheet" href="../static/css/style.css" />
+    <link rel='stylesheet' href="https://fonts.googleapis.com/css?family=Inter" />
+  </head>
+  <body>
+    <div class="strip">
+      <h3>Master Pi</h3>
+      <a href="{{ url_for('master.logout') }}">
+        <button>Logout</button>
+      </a>
+    </div>
+    <div class="container-row">
+      <div class="sidebar">
+        <form class="sidebar" method="post">
+          <button name="sidebar_button" value="dashboard">Dashboard</button>
+          <button name="sidebar_button" value="users">Users</button>
+          <button name="sidebar_button" value="rooms">Rooms</button>
+          <button name="sidebar_button" value="logs">Logs</button>
+          <a class="selected">Waitlists</a>
+        </form>
+      </div>
+      <div class="container-col">
+        {% if error %}
+          <p class="error">{{ error }}</p>
+        {% elif not waitlists %}
+            <div class="container-row">
+              <form class="waitlists-select" method="post">
+                <h3>Waitlists for {{ day_string }}</h3>
+                <div class="date-group">
+                  <label for="date_selector">Select Day</label>
+                  <input type="date" id="date_selector" name="date_selector" 
+                    {% if day != "All Days" %} value="{{ day_string }}" {% endif %}>
+                </div>
+                <div class="checkbox-group">
+                  <label for="all_checkbox">All Days</label>
+                  <input type="checkbox" id="all_checkbox" name="all_checkbox" 
+                    value="selected" {% if all %} checked {% endif %}>
+                </div>
+                <button type="submit">Refresh</button>
+              </form>
+            </div>
+            <p>None to display</p>
+        {% else %}
+            <div class="container-row">
+              <form class="waitlists-select" method="post">
+                <h3>Waitlists for {{ day_string }}</h3>
+                <div class="select-group">
+                  <label for="date_selector">Select Day</label>
+                  <input type="date" id="date_selector" name="date_selector"
+                    {% if day != "All Days" %} value="{{ day_string }}" {% endif %}>
+                </div>
+                <div class="checkbox-group">
+                  <label for="all_checkbox">All Days</label>
+                  <input type="checkbox" id="all_checkbox" name="all_checkbox" 
+                    value="selected" {% if all %} checked {% endif %}>
+                </div>
+                <button type="submit">Refresh</button>
+              </form>
+            </div>
+            <table>
+              <tr>
+                <th>Waitlist ID</th><th>User ID</th><th>Time Start</th><th>Time Finish</th><th>Created At</th>
+              </tr>
+              {% for waitlist in waitlists %}
+              <tr>
+                <td>{{ waitlist.get_waitlist_id() }}</td>
+                <td>{{ waitlist.get_user_id() }}</td>
+                <td>{{ waitlist.get_time_start() }}</td>
+                <td>{{ waitlist.get_time_finish() }}</td>
+                <td>{{ waitlist.get_created_at() }}</td>
+              </tr>
+              {% endfor %}
+            </table>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>

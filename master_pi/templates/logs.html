@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Logs</title>
+    <link rel="stylesheet" href="../static/css/style.css" />
+    <link rel='stylesheet' href="https://fonts.googleapis.com/css?family=Inter" />
+  </head>
+  <body>
+    <div class="strip">
+      <h3>Master Pi</h3>
+      <a href="{{ url_for('master.logout') }}">
+        <button>Logout</button>
+      </a>
+    </div>
+    <div class="container-row">
+      <div class="sidebar">
+        <form class="sidebar" method="post">
+          <button name="sidebar_button" value="dashboard">Dashboard</button>
+          <button name="sidebar_button" value="users">Users</button>
+          <button name="sidebar_button" value="rooms">Rooms</button>
+          <button class="selected">Logs</button>
+          <button name="sidebar_button" value="waitlists">Waitlists</button>
+        </form>
+      </div>
+      <div class="container-col">
+        {% if error %}
+          <p class="error">{{ error }}</p>
+        {% elif not logs %}
+            <div class="container-row">
+              <form class="logs-select" method="post">
+                <h3>Logs for {{ day_string }}</h3>
+                <div class="date-group">
+                  <label for="date_selector">Select Day</label>
+                  <input type="date" id="date_selector" name="date_selector" 
+                    {% if day != "All Days" %} value="{{ day_string }}" {% endif %}
+                    max="{{ today }}">
+                </div>
+                <div class="checkbox-group">
+                  <label for="all_checkbox">All Days</label>
+                  <input type="checkbox" id="all_checkbox" name="all_checkbox" 
+                    value="selected" {% if all %} checked {% endif %}>
+                </div>
+                <button type="submit">Refresh</button>
+              </form>
+            </div>
+            <p>None to display</p>
+        {% else %}
+            <div class="container-row">
+              <form class="logs-select" method="post">
+                <h3>Logs for {{ day_string }}</h3>
+                <div class="select-group">
+                  <label for="date_selector">Select Day</label>
+                  <input type="date" id="date_selector" name="date_selector"
+                    {% if day != "All Days" %} value="{{ day_string }}" {% endif %}
+                    max="{{ today }}">
+                </div>
+                <div class="checkbox-group">
+                  <label for="all_checkbox">All Days</label>
+                  <input type="checkbox" id="all_checkbox" name="all_checkbox" 
+                    value="selected" {% if all %} checked {% endif %}>
+                </div>
+                <button type="submit">Refresh</button>
+              </form>
+            </div>
+            <table>
+              <tr>
+                <th>Log ID</th><th>User ID</th><th>Day</th><th>Usage or Bookings</th><th></th>
+              </tr>
+              {% for log in logs %}
+              <tr>
+                <td>{{ log.get_log_id() }}</td>
+                <td>{{ log.get_user_id() }}</td>
+                <td>{{ log.get_day_string() }}</td>
+                <td>{{ log.get_usage_or_bookings() }}</td>
+                <td>
+                  <a href="{{ url_for('master.view_log', log_id=log.get_log_id()) }}">
+                    <button>View</button>
+                  </a>
+                </td>
+              </tr>
+              {% endfor %}
+            </table>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>

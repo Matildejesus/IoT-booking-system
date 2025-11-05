@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+  <head>
+     <title>{% if is_security %}Rooms{% else %}Agent Pi{% endif %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../static/css/style.css" />
+    <link rel='stylesheet' href="https://fonts.googleapis.com/css?family=Inter" />
+  </head>
+    <body{% if not is_security %} class="home"{% endif %}>
+    <div class="strip">
+      <h3>Agent Pi</h3>
+      <a href="{{ url_for('agent.logout')}}">
+        <button style="width: 120px">Logout</button>
+      </a>
+    </div>
+    
+
+
+    {% set u = user if user is defined else {} %}
+    
+    {% if is_security %} 
+
+
+
+    <div class="container-col">
+      {% if error %}
+        <p class="error">{{ error }}</p>
+      {% elif not rooms %}
+        <h3>Rooms</h3>
+        <p>None to display</p>
+      {% else %}
+        <div class="container-row" style="justify-content: space-between; align-items: center;">
+          <h3>Rooms</h3>
+        </div>
+
+        <table>
+          <tr>
+            <th>Room</th>
+            <th>Status</th>
+            <th>Change Status</th>
+          </tr>
+
+          {% for room in rooms %}
+          {% set st = room.get_status() if room.get_status is defined else room.status %}
+          {% set rn = room.get_room_number() if room.get_room_number is defined else room.room_number %}
+          <tr>
+            <td>{{ rn }}</td>
+            <td>
+              <span class="badge
+                {% if st == 'Available' %} available
+                {% elif st == 'Fault' %} fault
+                {% elif st == 'In Use' %} inuse
+                {% elif st == 'Maintenance' %} maintenance
+                {% endif %}">
+                {{ st }}
+              </span>
+            </td>
+            <td>
+              <form method="post" action="{{ url_for('agent.update_room_status') }}">
+                <input type="hidden" name="room_number" value="{{ rn }}">
+                <select name="new_status" class="status-select" onchange="this.form.submit()">
+                  <option value="" selected></option>
+                  {% for option in ['Available', 'In Use', 'Maintenance', 'Fault'] %}
+                    {% if option != st %}
+                      <option value="{{ option }}">{{ option }}</option>
+                    {% endif %}
+                  {% endfor %}
+                </select>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </table>
+      {% endif %}
+
+
+      {% if messages %}
+        {% for cat, msg in messages %}
+          {% if cat == 'error' %}
+            <div class="msg-error">{{ msg }}</div>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+
+    </div>
+
+
+      {% else %}
+
+    <div class="container-col container">
+      {% if bookings_error %}
+        <p class="muted">{{ bookings_error }}</p>
+         {% endif %}
+         
+        {% set u = user if user is defined else {} %}
+        <div class="grid">
+          <div class="muted">ID</div><div>{{ u.user_id }}</div>
+          <div class="muted">Full name</div><div>{{ u.full_name }}</div>
+          <div class="muted">Email</div><div>{{ u.email }}</div>
+        </div>
+
+         {% if pending_waitlist %}
+         <div class="waitlist" style="flex:0 0 auto">
+       
+        <form method="post" action="{{ url_for('agent.waitlist_action') }}">
+          <h3>{{pending_waitlist.message}}</h3>
+          <input type="hidden" name="user_id" value="{{ u.user_id }}">
+          <input type="hidden" name="room_number" value="{{ pending_waitlist.room_number }}">
+          <input type="hidden" name="time_finish" value="{{ pending_waitlist.time_finish }}">
+          <input type="hidden" name="time_start" value="{{ pending_waitlist.time_start }}">
+          <!-- we also need the booking date so i guess we just return the time of now when click book -->
+          <menu style="display:flex; gap:8px; justify-content:flex-end; margin-top:16px;">
+            <button class="pill" type="submit" name="decision" value="book">Book</button>
+            <button class="pill" type="submit" name="decision" value="decline">Decline</button>
+        </menu>
+        </form>
+        </div>
+        {% endif %}
+
+        <div class="section-title">My Bookings</div>
+
+        <div class="toolbar">
+          {% set can_book = has_book_room if has_book_room is defined else false %}
+          <a href="{{ url_for('agent.search_room')}}">
+            <button type="submit" style="width: 150px">Make Booking</button>
+          </a>
+        </div>
+
+        {% set bookings_ = bookings if bookings is defined else [] %}
+        {% set show_actions = has_booking_actions if has_booking_actions is defined else false %}
+        <div>{{error}}</div>
+
+        <div class="card">
+          <div class="thead">
+            <div>Room</div><div>Date</div><div>Start</div><div>End</div><div>Token</div><div></div>
+          </div>
+          {% if bookings_|length == 0 %}
+            <div class="row">
+              <div class="muted">No bookings yet.</div>
+              <div></div><div></div><div></div><div></div>
+            </div>
+          {% else %}
+            {% for b in bookings_ %}
+              {% set dt = b.time_start %}
+              {% set dt_end = b.time_finish %}
+              <div class="row" {% if color %}style="color: {{ color }}"{% endif %}>
+                <div>{{ b.room_number }}</div>
+                <div>{{ dt.strftime('%Y-%m-%d') if dt.__class__.__name__ == 'datetime' else (dt|string)[:10] }}</div>
+                <div>{{ dt.strftime('%H:%M') if dt.__class__.__name__ == 'datetime' else (dt|string)[11:16] }}</div>
+                <div>{{ dt_end.strftime('%H:%M') if dt_end.__class__.__name__ == 'datetime' else (dt_end|string)[11:16] }}</div>
+                <div>{{ b.token }}</div>
+                <div class="actions">
+                  <form method="post" action="{{ url_for('agent.use_room') }}">
+                    <input type="hidden" name="booking_id" value="{{ b.booking_id }}">
+                    <input type="hidden" name="room_number" value="{{ b.room_number }}">
+                    <input type="hidden" name="time_finish" value="{{ b.time_finish }}">
+                    <button class="pill" type="submit" {{ 'disabled' if b.token_used == "Y" else '' }}>Use</button>
+                  </form>
+                  <form method="post" action="{{ url_for('agent.return_room') }}">
+                    <input type="hidden" name="booking_id" value="{{ b.booking_id }}">
+                    <button class="pill" type="submit" {{ '' if b.token_used == "Y" and b.returned == "N" else 'disabled' }}>Return</button>
+                  </form>
+                  <form method="post" action="{{ url_for('agent.cancel_booking') }}">
+                  <input type="hidden" name="booking_id" value="{{ b.booking_id }}">
+                  <button class="pill pill--solid" type="submit" {{ 'disabled' if b.token_used == "Y" else '' }}>Cancel</button>
+                </form>
+                </div>
+              </div>
+            {% endfor %}
+          {% endif %}
+        </div>
+
+        <h3 class="">WAITLISTS</h3>
+        <div class="card">
+          <div class="thead">
+            <div>Date</div><div>Start</div><div>Finish</div>
+          </div>
+          {% if waitlists|length == 0 %}
+            <div class="row">
+              <div class="muted">No waitlists.</div>
+              <div></div><div></div><div></div>
+            </div>
+          {% else %}
+            {% for w in waitlists %}
+              {% set dt = w.time_start %}
+              {% set dt_end = w.time_finish %}
+              <div class="row" {% if color %}style="color: {{ color }}"{% endif %}>
+                <div>{{ dt.strftime('%Y-%m-%d') if dt.__class__.__name__ == 'datetime' else (dt|string)[:10] }}</div>
+                <div>{{ dt.strftime('%H:%M') if dt.__class__.__name__ == 'datetime' else (dt|string)[11:16] }}</div>
+                <div>{{ dt_end.strftime('%H:%M') if dt_end.__class__.__name__ == 'datetime' else (dt_end|string)[11:16] }}</div>
+              </div>
+            {% endfor %}
+          {% endif %}
+        </div>
+
+        {% if messages %}
+        <div class="{{ 'msg-error' if messages[0][0] == 'error' else 'msg-success' }}">
+          {{ messages[0][1] }}
+        </div>
+       {% endif %}
+
+
+        {% if cancel_notices and cancel_notices|length > 0 %}
+          <h3 class="cancelled-title">CANCELLED BOOKINGS</h3>
+
+          <div class="card card--cancelled">
+            <div class="thead cancelled-grid cancelled-head">
+              <div>Room</div>
+              <div>Date</div>
+              <div>Start</div>
+              <div>Cancelled Date</div>
+              <div>Cancelled Time</div>
+              <div>Acknowledge</div>
+            </div>
+
+            {% for n in cancel_notices %}
+              {% set start_dt = n.time_start %}
+              {% set cancel_dt = n.cancelled_date %}
+              <div class="row cancelled-grid cancelled-row">
+                <div>{{ n.room_num }}</div>
+                <div>{{ start_dt.strftime('%Y-%m-%d') if start_dt.__class__.__name__ == 'datetime' else (start_dt|string)[:10] }}</div>
+                <div>{{ start_dt.strftime('%H:%M') if start_dt.__class__.__name__ == 'datetime' else (start_dt|string)[11:16] }}</div>
+
+                <div>{{ cancel_dt.strftime('%Y-%m-%d') if cancel_dt.__class__.__name__ == 'datetime' else (cancel_dt|string)[:10] }}</div>
+                <div>{{ cancel_dt.strftime('%H:%M') if cancel_dt.__class__.__name__ == 'datetime' else (cancel_dt|string)[11:16] }}</div>
+
+                <div class="cancelled-actions">
+                  <form method="post" action="{{ url_for('agent.ack_cancel_notice') }}">
+                    <input type="hidden" name="notice_id" value="{{ n.id }}">
+                    <button class="pill pill--solid" type="submit">OK</button>
+                  </form>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+    </div>
+    {% endif %}
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Home</title>
+    <link rel="stylesheet" href="../static/css/style.css" />
+    <link rel='stylesheet' href="https://fonts.googleapis.com/css?family=Inter" />
+  </head>
+  <body>
+    <div class="strip">
+      <h3>Master Pi</h3>
+      <a href="{{ url_for('master.logout') }}">
+        <button>Logout</button>
+      </a>
+    </div>
+    <div class="container-row">
+      <div class="sidebar">
+        <form class="sidebar" method="post">
+          <a class="selected">Dashboard</a>
+          <button name="sidebar_button" value="users">Users</button>
+          <button name="sidebar_button" value="rooms">Rooms</button>
+          <button name="sidebar_button" value="logs">Logs</button>
+          <button name="sidebar_button" value="waitlists">Waitlists</button>
+        </form>
+      </div>
+      <div class="container-col">
+        <div class="grid">
+          <div class="muted">Admin ID</div><div>{{ user_id }}</div>
+          <div class="muted">Full Name</div><div>{{ full_name }}</div>
+          <div class="muted">Email</div><div>{{ username }}</div>
+        </div>
+        <h2>Daily Reports</h2>
+        <img width="800" height="400" src="{{ url_for('master.bookings_for_plot_png') }}">
+        <div class="spacer"></div>
+        <a href="{{ url_for('master.download_bookings_for_plot') }}">
+          <button>Save</button>
+        </a>
+        <div class="spacer"></div>
+        <div class="spacer"></div>
+        <img width="800" height="400" src="{{ url_for('master.bookings_times_plot_png') }}">
+        <div class="spacer"></div>
+        <a href="{{ url_for('master.download_bookings_times_plot') }}">
+          <button>Save</button>
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

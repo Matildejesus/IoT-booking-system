@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Edit User</title>
+    <link rel="stylesheet" href="../static/css/style.css" />
+    <link rel='stylesheet' href="https://fonts.googleapis.com/css?family=Inter" />
+  </head>
+  <body>
+    <div class="strip">
+      <h3>Master Pi</h3>
+      <a href="{{ url_for('master.logout') }}">
+        <button>Logout</button>
+      </a>
+    </div>
+    <div class="container-row">
+      <div class="sidebar">
+        <form class="sidebar" method="post">
+          <button name="sidebar_button" value="dashboard">Dashboard</button>
+          <button name="sidebar_button" value="users">Users</button>
+          <button name="sidebar_button" value="rooms">Rooms</button>
+          <button name="sidebar_button" value="logs">Logs</button>
+          <button name="sidebar_button" value="waitlists">Waitlists</button>
+        </form>
+      </div>
+      <div class="container-col">
+        <h2>User ID {{ user_id }}</h2>
+        <form method="post">
+          <div class="select-group-user">
+            <label for="type">User Type</label>
+            <select name="type" id="type">
+                <option value="User" {% if type == 'User' %}selected{% endif %}>User</option>
+                <option value="Admin" {% if type == 'Admin' %}selected{% endif %}>Admin</option>
+                <option value="Security" {% if type == 'Security' %}selected{% endif %}>Security</option>
+            </select>
+          </div>
+          <label class="edit-user-label" for="name">Full Name</label>
+          <input type="text" name="name" placeholder="Enter user full name" value="{{ name or '' }}" required>
+          <label class="edit-user-label" for="email">Email</label>
+          <input type="text" name="email" placeholder="Enter user email" value="{{ email or '' }}" required>
+          <label class="edit-user-label" for="password">Password</label>
+          <input type="password" name="password" placeholder="Enter new user password (optional)">
+          {% if error %}
+            <p class="error">{{ error }}</p>
+          {% endif %}
+          <button type="submit">Update User</button>
+        </form>
+        <div class="spacer"></div>
+        <form action="{{ url_for('master.delete_user', user_id=user_id) }}" method="post" onsubmit="return confirmDelete()">
+          <button type="submit">Delete User</button>
+        </form>
+        <script>
+          function confirmDelete() {
+            return confirm("In addition to deleting the user, this action will delete all bookings and waitlists associated with this user. Do you wish to proceed?");
+          }
+        </script>
+      </div>
+    </div>
+  </body>
+</html>
